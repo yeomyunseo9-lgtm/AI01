@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>2026 IN FRAME — Your Year, In Moments</title>
+<style>
+:root{--navy:#101a35;--navy2:#192747;--cream:#f6f0e3;--yellow:#f5d65e;--orange:#f47745;--ink:#17213a;--muted:#8b91a0;--line:rgba(23,33,58,.15);--white:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:'Manrope','Noto Sans KR',sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh;overflow:hidden;position:relative}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.topbar{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(246,240,227,.15);position:relative;z-index:2}
+.brand{font-size:15px;font-weight:800;letter-spacing:.12em}.brand span{color:var(--yellow)}
+.top-meta{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#aab1c1}
+.view{display:none;animation:rise .65s cubic-bezier(.2,.75,.25,1) both}.view.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero{max-width:1440px;margin:auto;padding:clamp(50px,8vw,110px) clamp(20px,7vw,110px) 60px;display:grid;grid-template-columns:1.08fr .92fr;gap:5vw;align-items:center;min-height:calc(100vh - 76px)}
+.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.2em;color:var(--yellow);display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:28px;height:1px;background:var(--yellow)}
+h1{font-size:clamp(68px,10vw,150px);line-height:.82;letter-spacing:-.09em;margin:30px 0 28px;font-weight:800}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.hero-copy{max-width:440px;color:#b9c0ce;line-height:1.8;font-size:15px;word-break:keep-all}
+.hero-bottom{display:flex;align-items:center;gap:22px;margin-top:40px;flex-wrap:wrap}
+.primary-btn{border:0;background:var(--yellow);color:var(--navy);padding:17px 25px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:28px;transition:transform .2s,background .2s}
+.primary-btn:hover{transform:translateY(-3px);background:#ffe57d}.primary-btn .arrow{font-size:20px}
+.micro{font:10px 'DM Mono',monospace;color:#8791a7;letter-spacing:.1em}
+.hero-art{height:min(590px,68vw);min-height:390px;position:relative;display:flex;align-items:center;justify-content:center}
+.art-frame{position:absolute;width:72%;height:78%;background:#f2d66c;transform:rotate(7deg);right:8%;top:8%;overflow:hidden}
+.art-frame:before{content:'';position:absolute;inset:9%;border:1px solid rgba(16,26,53,.35)}
+.art-sun{position:absolute;width:170px;height:170px;border-radius:50%;background:var(--orange);top:14%;right:13%}
+.art-hill{position:absolute;bottom:-5%;left:-8%;width:120%;height:58%;background:#263b5d;border-radius:50% 50% 0 0;transform:rotate(-9deg)}
+.art-hill:after{content:'';position:absolute;left:42%;top:12%;width:75%;height:100%;background:#e97a4b;border-radius:50% 50% 0 0;transform:rotate(14deg)}
+.art-photo{position:absolute;width:65%;height:65%;left:0;bottom:5%;background:linear-gradient(145deg,#b7b9a3,#607b75 55%,#e6a16b);transform:rotate(-8deg);box-shadow:0 25px 60px #0005;overflow:hidden}
+.art-photo:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#101a3580,transparent 55%),radial-gradient(ellipse at 35% 65%,#f5d65e 0 8%,transparent 9%),linear-gradient(130deg,transparent 40%,#253a48 41% 52%,transparent 53%)}
+.art-sticker{position:absolute;z-index:1;left:7%;top:10%;background:var(--cream);color:var(--navy);padding:13px 16px;font:10px 'DM Mono',monospace;letter-spacing:.1em;transform:rotate(-8deg)}
+.art-caption{position:absolute;right:0;bottom:4%;font:10px 'DM Mono',monospace;letter-spacing:.18em;color:#aeb6c5;writing-mode:vertical-rl}
+.section-wrap{max-width:1000px;margin:auto;padding:70px 24px 110px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;gap:20px}
+.section-head h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.06em;line-height:1;margin:12px 0 0}
+.step{font:11px 'DM Mono',monospace;color:#8c96aa;letter-spacing:.13em}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{background:var(--cream);color:var(--ink);padding:25px 26px 22px;min-height:190px;position:relative}
+.field.full{grid-column:1/-1}
+.field-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.field label{font-weight:800;font-size:15px;letter-spacing:-.03em}
+.field-num{font:10px 'DM Mono',monospace;color:#9b9a91}
+.field small{display:block;color:#85857e;font-size:11px;margin-top:5px}
+textarea{width:100%;resize:vertical;min-height:88px;border:0;border-bottom:1px solid #c9c5ba;background:transparent;padding:9px 0;color:var(--ink);outline:none;font-size:14px;line-height:1.7}
+textarea:focus{border-color:var(--orange)}
+textarea::placeholder{color:#aaa79d}
+.keyword-input{display:flex;gap:8px;flex-wrap:wrap}
+.keyword-input input{min-width:0;flex:1;border:0;border-bottom:1px solid #c9c5ba;background:transparent;padding:10px 0;outline:none;color:var(--ink);font-size:14px}
+.add-key{border:1px solid #bdb9ae;background:transparent;color:var(--ink);padding:8px 13px;font-size:12px;font-weight:700}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;min-height:26px}
+.chip{background:var(--navy);color:var(--yellow);padding:6px 10px;font:11px 'DM Mono',monospace;display:flex;align-items:center;gap:8px}
+.chip button{border:0;background:none;color:var(--cream);padding:0;font-size:14px}
+.upload-zone{border:1px dashed #aaa69a;padding:23px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;transition:background .2s}
+.upload-zone:hover{background:#eee7d8}
+.upload-zone strong{font-size:13px}.upload-zone p{font-size:11px;color:#89877f;margin:5px 0 0}
+.upload-icon{font-size:27px;color:var(--orange)}
+#photoInput{display:none}
+.photo-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.thumb{aspect-ratio:1;position:relative;background:#ddd;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;right:5px;top:5px;width:23px;height:23px;border:0;border-radius:50%;background:#101a35dd;color:white;font-size:15px;line-height:1}
+.form-actions{display:flex;align-items:center;justify-content:space-between;margin-top:25px;gap:16px}
+.form-note{font-size:11px;color:#8f99ac;line-height:1.6}
+.error{display:none;background:#ffded0;color:#8f321c;padding:11px 14px;font-size:12px;margin-top:14px}.error.show{display:block}
+.result-shell{background:var(--cream);color:var(--navy);min-height:calc(100vh - 76px);padding:48px 20px 80px}
+.result-top{max-width:1120px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center}
+.result-top .step{color:#85877f}
+.result-actions{display:flex;gap:8px}
+.ghost-btn{background:transparent;border:1px solid #c8c3b7;color:var(--navy);padding:10px 14px;font-size:11px;font-weight:800}
+.ghost-btn:disabled{opacity:.45;cursor:wait}
+@media(max-width:760px){.result-actions{flex-direction:column}.result-actions .ghost-btn{white-space:nowrap}}
+.deck{max-width:1000px;margin:auto;position:relative}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;margin:0 auto 14px;max-width:900px}
+.nav-btn{width:42px;height:42px;border:1px solid #c8c3b7;background:transparent;color:var(--navy);font-size:20px}
+.dots{display:flex;gap:7px}.dot{width:5px;height:5px;border-radius:50%;background:#c9c5ba}.dot.on{background:var(--orange);width:22px;border-radius:5px}
+.slide{display:none;min-height:590px;max-width:900px;margin:auto;position:relative;overflow:hidden;box-shadow:0 24px 70px #17213a18}
+.slide.active{display:block;animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:.4;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.slide-cover{background:var(--navy);color:var(--cream);padding:clamp(28px,6vw,70px);min-height:590px}
+.cover-kicker{font:11px 'DM Mono',monospace;color:var(--yellow);letter-spacing:.2em}
+.cover-title{font-size:clamp(64px,11vw,132px);line-height:.78;letter-spacing:-.09em;margin:55px 0 22px}
+.cover-title span{color:var(--yellow)}
+.cover-sub{font-size:14px;color:#b7c0d0;max-width:340px;line-height:1.7}
+.cover-collage{position:absolute;right:7%;bottom:8%;width:42%;height:46%;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:7px;transform:rotate(-5deg)}
+.cover-collage img{width:100%;height:100%;object-fit:cover;min-height:0}
+.cover-collage img:first-child{grid-row:span 2}
+.cover-collage .placeholder{grid-row:span 2;background:linear-gradient(145deg,#f4d45c,#ee7547 60%,#273b5b);display:flex;align-items:center;justify-content:center;color:#101a35;font-size:40px}
+.cover-index{position:absolute;left:7%;bottom:7%;font:10px 'DM Mono',monospace;color:#8590a7;letter-spacing:.14em}
+.slide-memory{background:#f2d56c;padding:clamp(28px,6vw,65px);min-height:590px}
+.slide-label{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:#5f5c4e}
+.slide h3{font-size:clamp(42px,7vw,76px);letter-spacing:-.075em;line-height:.95;margin:32px 0 20px}
+.big-quote{font-size:clamp(19px,3vw,27px);line-height:1.55;max-width:650px;font-weight:700;word-break:keep-all}
+.slide-foot{position:absolute;left:clamp(28px,6vw,65px);bottom:28px;font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#77715c}
+.memory-photo{position:absolute;right:7%;bottom:8%;width:28%;height:38%;object-fit:cover;transform:rotate(5deg);box-shadow:0 18px 35px #6b5c2d40}
+.slide-photo{background:var(--orange);padding:clamp(28px,6vw,65px);min-height:590px;color:var(--navy)}
+.photo-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:10px;height:350px;margin-top:28px}
+.photo-grid img{width:100%;height:100%;object-fit:cover;min-height:0}
+.photo-grid img:first-child{grid-row:span 2}
+.photo-grid .empty-photo{background:#f4d66d;display:flex;align-items:center;justify-content:center;font-size:40px}
+.slide-keywords{background:var(--navy);color:var(--cream);padding:clamp(28px,6vw,65px);min-height:590px}
+.keyword-cloud{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;max-width:720px}
+.keyword-cloud span{border:1px solid #6b7488;color:var(--yellow);padding:12px 18px;font-size:clamp(23px,4vw,40px);font-weight:800;letter-spacing:-.06em}
+.keyword-cloud span:nth-child(2){background:var(--orange);border-color:var(--orange);color:var(--navy);transform:rotate(-3deg)}
+.keyword-cloud span:nth-child(3){background:var(--yellow);border-color:var(--yellow);color:var(--navy);transform:rotate(2deg)}
+.slide-letter{background:#e9e2d4;padding:clamp(28px,6vw,65px);min-height:590px}
+.letter-paper{margin-top:28px;background:#fffdf8;padding:clamp(22px,5vw,48px);max-width:650px;min-height:290px;box-shadow:9px 10px 0 #d2c9b8;transform:rotate(-1deg)}
+.letter-paper p{font-size:clamp(16px,2.5vw,21px);line-height:1.9;white-space:pre-wrap;word-break:keep-all}
+.letter-sign{font:11px 'DM Mono',monospace;color:#888477;text-align:right;margin-top:22px}
+.slide-end{background:var(--orange);color:var(--navy);padding:clamp(28px,6vw,65px);min-height:590px;display:flex;flex-direction:column;justify-content:space-between}
+.end-title{font-size:clamp(65px,11vw,130px);line-height:.8;letter-spacing:-.1em;margin:30px 0}
+.end-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.end-bottom p{font-size:14px;line-height:1.7;max-width:350px;font-weight:700}
+.end-stamp{font:11px 'DM Mono',monospace;writing-mode:vertical-rl;letter-spacing:.18em}
+.result-footnote{text-align:center;color:#85877f;font:10px 'DM Mono',monospace;letter-spacing:.1em;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:var(--yellow);color:var(--navy);padding:12px 18px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .topbar{height:64px}.hero{grid-template-columns:1fr;padding-top:62px;gap:10px}.hero-art{height:370px;min-height:0;max-width:500px;width:100%;margin:0 auto}.hero h1{font-size:clamp(70px,17vw,120px)}.hero-copy{font-size:14px}
+ .section-wrap{padding:48px 16px 80px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.field{min-height:0;padding:21px}.photo-preview{grid-template-columns:repeat(4,1fr)}
+ .section-head{align-items:flex-start;flex-direction:column;margin-bottom:28px}.form-actions{align-items:flex-start;flex-direction:column}.form-actions .primary-btn{width:100%;justify-content:space-between}
+ .result-shell{padding:25px 12px 55px}.result-top{align-items:flex-start;gap:12px}.result-actions{flex-direction:column}.slide,.slide-cover,.slide-memory,.slide-photo,.slide-keywords,.slide-letter,.slide-end{min-height:610px}
+ .cover-collage{width:62%;height:36%;right:7%;bottom:12%}.cover-title{margin-top:42px}.cover-index{bottom:5%}
+ .memory-photo{width:34%;height:27%;bottom:9%}.photo-grid{height:360px;grid-template-columns:1fr 1fr}.photo-grid img:first-child{grid-row:span 2}
+}
+@media(max-width:420px){.top-meta{font-size:9px}.hero-bottom{align-items:flex-start;flex-direction:column}.photo-preview{grid-template-columns:repeat(3,1fr)}.deck-nav{gap:10px}.nav-btn{width:36px;height:36px}.slide,.slide-cover,.slide-memory,.slide-photo,.slide-keywords,.slide-letter,.slide-end{min-height:570px}.cover-collage{height:32%;width:66%}.end-bottom{align-items:flex-start;flex-direction:column}.end-stamp{writing-mode:initial}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 2026 IN FRAME — diary scrapbook card theme */
+.result-shell{background:#e8eee6;color:#4e5d52}
+.result-top .eyebrow{color:#b8757c!important}
+.result-top .step,.result-footnote{color:#7d897d}
+.ghost-btn{border-color:#c7d1c5;color:#526354;background:#f8f7ef;border-radius:999px}
+.nav-btn{border-color:#c7d1c5;color:#526354;background:#f8f7ef;border-radius:50%}
+.dot{background:#c8d2c6}.dot.on{background:#bd7b83}
+.slide{border-radius:10px;border:1px solid rgba(91,105,88,.16);box-shadow:0 20px 55px rgba(73,91,75,.16);isolation:isolate}
+.slide:before{content:"";position:absolute;z-index:3;top:-1px;left:50%;width:116px;height:27px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(135deg,rgba(255,255,255,.58) 0 7px,rgba(255,255,255,.2) 7px 14px),rgba(196,157,166,.72);opacity:.9;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);pointer-events:none}
+.slide:after{content:"✳  ✧  ♡";position:absolute;z-index:2;right:34px;top:27px;color:rgba(91,105,88,.5);font-size:24px;letter-spacing:8px;transform:rotate(9deg);pointer-events:none}
+.slide-cover{background:#dfe9dd;color:#4d6252;padding:clamp(28px,6vw,70px);border:12px solid #f8f5eb;outline:1px dashed #9caf9d;outline-offset:-24px}
+.cover-kicker{color:#9d6f7c;font:700 11px 'DM Mono',monospace;letter-spacing:.2em}
+.cover-title{font-family:'Noto Sans KR',sans-serif;font-size:clamp(62px,10vw,122px);letter-spacing:-.085em;color:#526b5a;text-shadow:2px 2px 0 #f8f5eb}
+.cover-title span{color:#bd7b83}
+.cover-sub{color:#69796b}
+.cover-collage{background:#fffaf0;padding:10px;gap:8px;box-shadow:7px 9px 0 rgba(99,116,97,.2);border:1px solid #d7d9ca}
+.cover-collage img{border:4px solid #fffaf0}
+.cover-collage .placeholder{background:#e8cbd0;color:#765c68}
+.cover-index{color:#788878}
+.slide-memory{background:#f5e3e1;padding:clamp(34px,6vw,70px);color:#536253}
+.slide-memory[data-slide="2"]{background:#e7e3f2!important}
+.slide-memory[data-slide="3"]{background:#f6e8d6!important}
+.slide-label{color:#a16e79;font-weight:700}
+.slide h3{color:#536253;font-family:'Noto Sans KR',sans-serif;font-weight:900}
+.big-quote{color:#655d63;background:rgba(255,250,240,.7);border:1px dashed rgba(157,111,124,.45);border-radius:8px;padding:18px 22px;max-width:660px;box-shadow:4px 5px 0 rgba(172,145,143,.12)}
+.slide-foot{color:#8b7b79}
+.memory-photo{border:9px solid #fffaf0;box-shadow:5px 8px 0 rgba(83,98,83,.18);transform:rotate(4deg)}
+.slide-photo{background:#e5ebdf;color:#536253;padding:clamp(34px,6vw,70px)}
+.photo-grid{background:#fffaf0;padding:12px;border:1px solid #d8ddcf;box-shadow:7px 8px 0 rgba(91,109,89,.16);gap:9px}
+.photo-grid img{border:3px solid #fffaf0}
+.photo-grid .empty-photo{background:#e8cbd0;color:#765c68}
+.slide-keywords{background:#e7e3f2;color:#536253;padding:clamp(34px,6vw,70px)}
+.slide-keywords .slide-label{color:#88769c}
+.keyword-cloud span{background:#f8f5eb;border:1px dashed #aa9bbd!important;color:#655b76!important;border-radius:7px;padding:15px 22px;box-shadow:4px 5px 0 rgba(117,102,143,.13);transform:rotate(-2deg)}
+.keyword-cloud span:nth-child(2){background:#f2dadd!important;border-color:#d2a4ac!important;color:#765c68!important;transform:rotate(2deg)}
+.keyword-cloud span:nth-child(3){background:#dfe9dd!important;border-color:#9caf9d!important;color:#526b5a!important;transform:rotate(-1deg)}
+.slide-letter{background:#f6e8d6;padding:clamp(34px,6vw,70px)}
+.letter-paper{background:repeating-linear-gradient(to bottom,#fffaf0 0,#fffaf0 35px,#e8dfe0 36px);border:1px solid #e5d8ca;border-radius:4px;box-shadow:7px 9px 0 #ddcfc1;transform:rotate(-.7deg);padding:clamp(22px,5vw,48px)}
+.letter-paper p{color:#625c61}
+.letter-sign{color:#a16e79}
+.slide-end{background:#e8cbd0;color:#65515d;padding:clamp(34px,6vw,70px)}
+.slide-end .slide-label{color:#916875}
+.end-title{color:#65515d;text-shadow:2px 2px 0 #f8f5eb}
+.end-title span{color:#f8f5eb!important;-webkit-text-stroke:1px #a87580}
+.end-bottom p{color:#65515d}
+.end-stamp{color:#916875}
+.toast{background:#dfe9dd;color:#526b5a;border:1px dashed #9caf9d;border-radius:999px}
+@media(max-width:760px){.slide{border-width:1px}.slide:after{right:18px;top:24px;font-size:18px}.cover-collage{padding:7px}.big-quote{padding:15px 17px}}
+
+
+
+/* INTRO + INPUT: cozy diary makeover */
+:root{
+ --navy:#526b5a;--navy2:#718775;--cream:#f8f5eb;--yellow:#e9c6cf;--orange:#b98291;
+ --ink:#536253;--muted:#8b8b7d;--line:rgba(83,98,83,.2);--white:#fffaf0;
+}
+body{background:#dfe9dd;color:#536253;font-family:'Noto Sans KR','Manrope',sans-serif}
+.topbar{height:72px;background:#f8f5eb;color:#536253;border-bottom:1px dashed #b8c7b5}
+.brand span{color:#b98291}
+.top-meta{color:#899687}
+#introView{background:radial-gradient(circle at 12% 15%,#f5e3e1 0 5px,transparent 6px),#dfe9dd;position:relative}
+.hero{max-width:1320px;min-height:calc(100vh - 72px);padding:clamp(34px,6vw,82px) clamp(20px,6vw,84px);gap:4vw}
+.hero>div:first-child{position:relative;background:#f8f5eb;padding:clamp(28px,5vw,62px);border:1px solid #d8ddcf;box-shadow:9px 10px 0 rgba(83,107,90,.13);transform:rotate(-.6deg)}
+.hero>div:first-child:before{content:'2026 MEMORY DIARY';position:absolute;top:-14px;left:38px;background:#e9c6cf;color:#765c68;padding:8px 18px;font:700 10px 'DM Mono',monospace;letter-spacing:.16em;transform:rotate(-3deg);box-shadow:2px 3px 0 #d8b3bc}
+.hero>div:first-child:after{content:'✿';position:absolute;right:25px;top:20px;color:#b98291;font-size:30px;transform:rotate(12deg)}
+.eyebrow{color:#a16e7c;font-weight:800;letter-spacing:.15em}
+.eyebrow:before{background:#b98291}
+h1{font-family:'Noto Sans KR',sans-serif;color:#536b59;font-size:clamp(60px,8vw,116px);letter-spacing:-.085em;margin:26px 0 22px;line-height:.88}
+h1 .outline{-webkit-text-stroke:1.5px #9aab98}
+.hero h1 span[style]{color:#b98291!important}
+.hero-copy{color:#7c8579;line-height:1.95;font-size:14px;max-width:390px}
+.hero-bottom{margin-top:32px}
+.primary-btn{background:#b98291;color:#fffaf0;border-radius:5px;padding:15px 21px;box-shadow:4px 5px 0 #e8cbd0;letter-spacing:-.03em}
+.primary-btn:hover{background:#a97080;transform:translateY(-2px)}
+.micro{color:#92998d}
+.hero-art{height:min(560px,65vw);min-height:350px}
+.art-frame{width:72%;height:77%;right:9%;top:9%;background:#f5e3e1;transform:rotate(5deg);border:9px solid #fffaf0;box-shadow:8px 10px 0 rgba(83,107,90,.16)}
+.art-frame:before{inset:7%;border:1px dashed #c89ca6}
+.art-sun{width:130px;height:130px;background:#e9c6cf;top:13%;right:13%;box-shadow:0 0 0 10px #f8f5eb}
+.art-hill{background:#9caf9d}
+.art-hill:after{background:#bd7b83}
+.art-photo{background:linear-gradient(145deg,#d8c9b7,#8fa392 55%,#e8cbd0);border:10px solid #fffaf0;box-shadow:7px 9px 0 rgba(83,107,90,.2)}
+.art-photo:before{background:linear-gradient(0deg,#526b5a70,transparent 55%),radial-gradient(ellipse at 35% 65%,#f8e6c8 0 8%,transparent 9%),linear-gradient(130deg,transparent 40%,#526b5a 41% 52%,transparent 53%)}
+.art-sticker{background:#e9c6cf;color:#765c68;border:1px dashed #b98291;padding:12px 15px;box-shadow:3px 4px 0 #f8f5eb;font-weight:700}
+.art-caption{color:#718775}
+#formView{background:#dfe9dd;min-height:calc(100vh - 72px);padding:28px 0 60px;position:relative}
+.section-wrap{max-width:1040px;padding:45px 24px 80px;background:#f8f5eb;border:1px solid #d4ddcf;box-shadow:10px 12px 0 rgba(83,107,90,.12);position:relative}
+.section-wrap:before{content:'TODAY, I WANT TO REMEMBER…';position:absolute;top:-13px;left:38px;background:#d9e3d5;border:1px dashed #9caf9d;color:#647b67;padding:7px 15px;font:700 10px 'DM Mono',monospace;letter-spacing:.12em;transform:rotate(-2deg)}
+.section-head{align-items:flex-end;margin:12px 0 34px}
+.section-head h2{color:#536b59;font-size:clamp(32px,4.7vw,54px);line-height:1.15}
+.section-head .eyebrow{color:#a16e7c}
+.step{color:#a18a8c}
+.form-grid{gap:16px}
+.field{background:#fffaf0;border:1px solid #e5dfd2;border-radius:5px;padding:23px 24px 20px;min-height:185px;box-shadow:3px 4px 0 rgba(83,107,90,.07)}
+.field:nth-child(odd):not(.full){transform:rotate(-.35deg)}
+.field:nth-child(even):not(.full){transform:rotate(.35deg)}
+.field.full{background:#fffaf0}
+.field-top{margin-bottom:15px;align-items:flex-start}
+.field label{color:#536b59;font-size:14px}
+.field small{color:#9b9189;line-height:1.5}
+.field-num{color:#b98291;font-size:9px;letter-spacing:.08em}
+textarea{border-bottom:1px dashed #c8cbbd;color:#536253;min-height:86px}
+textarea:focus{border-color:#b98291}
+textarea::placeholder,.keyword-input input::placeholder{color:#b7b1a6}
+.keyword-input input{border-bottom:1px dashed #c8cbbd;color:#536253}
+.add-key{border:1px dashed #b98291;background:#f5e3e1;color:#8b6570;border-radius:4px}
+.chip{background:#dfe9dd;color:#536b59;border:1px dashed #9caf9d;border-radius:3px}
+.chip button{color:#8b6570}
+.upload-zone{background:#f5e3e1;border:1px dashed #c995a0;border-radius:5px;padding:21px 22px}
+.upload-zone:hover{background:#f1dadd}
+.upload-zone strong{color:#765c68}
+.upload-zone p{color:#a18a8c}
+.upload-icon{color:#b98291;font-size:25px}
+.thumb{border:5px solid #fff;border-bottom-width:13px;box-shadow:2px 3px 6px #526b5a20;transform:rotate(-1deg)}
+.thumb:nth-child(even){transform:rotate(1.5deg)}
+.form-actions{margin-top:24px}
+.form-note{color:#92998d}
+.error{background:#f5e3e1;color:#8b5260;border:1px dashed #c995a0;border-radius:4px}
+#formView .primary-btn{background:#718775;box-shadow:4px 5px 0 #d2dfd0}
+#formView .primary-btn:hover{background:#5e765f}
+@media(max-width:760px){
+ .topbar{height:62px}.top-meta{font-size:8px;letter-spacing:.05em}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:35px 18px 50px;gap:24px}
+ .hero>div:first-child{padding:35px 24px 30px}
+ .hero-art{height:340px;min-height:300px;width:100%}
+ .art-frame{width:75%;height:78%;right:10%}
+ .section-wrap{margin:12px 12px 30px;padding:35px 16px 38px}
+ .section-head{align-items:flex-start;flex-direction:column;margin-bottom:25px}
+ .form-grid{grid-template-columns:1fr;gap:13px}
+ .field.full{grid-column:auto}
+ .field{transform:none!important;padding:20px 18px}
+ .form-actions{align-items:stretch;flex-direction:column}
+ .form-actions .primary-btn{justify-content:space-between}
+ .photo-preview{grid-template-columns:repeat(3,1fr)}
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<div class="noise"></div>
+<header class="topbar"><div class="brand">2026 <span>IN FRAME</span></div><div class="top-meta">A YEAR-END MEMORY ARCHIVE&nbsp; / &nbsp;VOL. 01</div></header>
+
+<main>
+<section class="view active" id="introView">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">YOUR YEAR, IN MOMENTS</div>
+   <h1>2026<br><span class="outline">IN</span><br>FRAME<span style="color:var(--orange)">.</span></h1>
+   <p class="hero-copy">사진 한 장에 담긴 장면부터 오래 기억하고 싶은 마음까지. 당신의 2026년을 모아 하나의 이야기로 완성해 보세요.</p>
+   <div class="hero-bottom"><button class="primary-btn" id="startBtn">나의 한 해 기록하기 <span class="arrow">↗</span></button><span class="micro">01 — 06 / MAKE YOUR YEAR</span></div>
+  </div>
+  <div class="hero-art" aria-label="한 해의 추억을 상징하는 추상적인 사진 프레임">
+   <div class="art-frame"><div class="art-sun"></div><div class="art-hill"></div></div><div class="art-photo"></div><div class="art-sticker">MEMORY<br>ARCHIVE 2026</div><div class="art-caption">COLLECT THE LITTLE THINGS</div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="formView">
+ <div class="section-wrap">
+  <div class="section-head"><div><div class="eyebrow">A LITTLE LOOK BACK</div><h2>당신의 2026년은<br>어떤 장면이었나요?</h2></div><div class="step">STEP 01 — 06</div></div>
+  <form id="memoryForm" novalidate>
+   <div class="form-grid">
+    <div class="field"><div class="field-top"><div><label for="moment">올해 가장 기억에 남는 순간</label><small>다시 떠올리고 싶은 장면을 적어주세요.</small></div><span class="field-num">01 / MOMENT</span></div><textarea id="moment" placeholder="예) 친구들과 떠난 첫 여행, 오랜만에 만난 사람들…" required></textarea></div>
+    <div class="field"><div class="field-top"><div><label for="proud">올해 가장 잘한 일</label><small>작은 일이어도 충분히 좋아요.</small></div><span class="field-num">02 / PROUD</span></div><textarea id="proud" placeholder="예) 미루던 도전을 시작한 것…" required></textarea></div>
+    <div class="field"><div class="field-top"><div><label for="learned">올해 가장 많이 배운 것</label><small>나를 조금 더 알게 된 순간도 좋아요.</small></div><span class="field-num">03 / LEARNED</span></div><textarea id="learned" placeholder="예) 완벽하지 않아도 일단 시작하기…" required></textarea></div>
+    <div class="field"><div class="field-top"><div><label>나의 2026년 키워드</label><small>올해를 표현하는 키워드 3개를 입력해 주세요.</small></div><span class="field-num">04 / KEYWORDS</span></div><div class="keyword-input"><input id="keywordInput" maxlength="12" placeholder="키워드 입력 후 추가"><button class="add-key" type="button" id="addKeyword">＋ 추가</button></div><div class="chips" id="keywordChips"></div></div>
+    <div class="field full"><div class="field-top"><div><label for="letter">2027년의 나에게 보내는 메시지</label><small>미래의 나에게 꼭 전하고 싶은 말을 남겨주세요.</small></div><span class="field-num">05 / A LETTER TO YOU</span></div><textarea id="letter" placeholder="예) 지금처럼 좋아하는 것을 마음껏 좋아하자. 내년에도 잘 부탁해!" required></textarea></div>
+    <div class="field full"><div class="field-top"><div><label>2026년의 추억 사진</label><small>사진은 최소 1장, 최대 10장까지 업로드해 주세요. 기기에만 보관되며 외부로 전송되지 않습니다.</small></div><span class="field-num">06 / PHOTO ARCHIVE</span></div>
+     <label class="upload-zone" for="photoInput"><div><strong>사진을 선택하거나 여기에 추가하세요</strong><p>JPG, PNG, WEBP · 최대 10장</p></div><span class="upload-icon">＋</span></label><input id="photoInput" type="file" accept="image/*" multiple><div class="photo-preview" id="photoPreview"></div>
+    </div>
+   </div>
+   <div class="error" id="formError" role="alert"></div>
+   <div class="form-actions"><span class="form-note">입력한 내용과 사진은 이 브라우저 안에서만 처리됩니다.<br>페이지를 새로고침하거나 닫으면 기록이 초기화돼요.</span><button class="primary-btn" type="button" id="createBtn">나의 2026년 만들기 <span class="arrow">↗</span></button></div>
+  </form>
+ </div>
+</section>
+
+<section class="view" id="resultView">
+ <div class="result-shell">
+  <div class="result-top"><div><div class="eyebrow" style="color:#d36a40">YOUR YEAR IS HERE</div><div class="step">2026 IN FRAME — PERSONAL EDITION</div></div><div class="result-actions"><button class="ghost-btn" id="downloadBtn">↓ 이미지로 저장</button><button class="ghost-btn" id="backBtn">← 기록 수정하기</button><button class="ghost-btn" id="restartBtn">처음부터 다시</button></div></div>
+  <div class="deck">
+   <div class="deck-nav"><button class="nav-btn" id="prevBtn" aria-label="이전 카드">←</button><div class="dots" id="dots"></div><button class="nav-btn" id="nextBtn" aria-label="다음 카드">→</button></div>
+   <div id="slides">
+    <article class="slide slide-cover active" data-slide="0"><div class="cover-kicker">2026 / MY YEAR IN FRAME</div><div class="cover-title">A YEAR<br>WORTH<br><span>KEEPING.</span></div><p class="cover-sub">평범한 하루부터 오래 기억할 순간까지,<br>내가 모은 2026년의 장면들.</p><div class="cover-collage" id="coverCollage"></div><div class="cover-index">A PERSONAL MEMORY ARCHIVE · 001</div></article>
+    <article class="slide slide-memory" data-slide="1"><div class="slide-label">01 / THE MOMENT</div><h3>가장 선명하게<br>남은 순간</h3><p class="big-quote" id="outMoment"></p><img class="memory-photo" id="momentPhoto" alt="기억에 남는 순간 사진" hidden><div class="slide-foot">SOME MOMENTS STAY WITH US.</div></article>
+    <article class="slide slide-memory" data-slide="2" style="background:#e9e2d4"><div class="slide-label">02 / I DID IT</div><h3>올해의 나,<br>참 잘한 일</h3><p class="big-quote" id="outProud"></p><div class="slide-foot">GIVE YOURSELF SOME CREDIT.</div></article>
+    <article class="slide slide-memory" data-slide="3" style="background:#f47745"><div class="slide-label">03 / WHAT I LEARNED</div><h3>한 뼘 더<br>자라난 마음</h3><p class="big-quote" id="outLearned"></p><div class="slide-foot">EVERYTHING ADDS UP.</div></article>
+    <article class="slide slide-photo" data-slide="4"><div class="slide-label">04 / LITTLE BY LITTLE</div><h3>모아 보니,<br>이런 한 해</h3><div class="photo-grid" id="resultPhotoGrid"></div><div class="slide-foot" style="color:#62422f">THE DAYS I WANT TO REMEMBER.</div></article>
+    <article class="slide slide-keywords" data-slide="5"><div class="slide-label">05 / MY 2026 IN WORDS</div><h3>올해의 나를<br>표현하는 세 단어</h3><div class="keyword-cloud" id="outKeywords"></div><div class="slide-foot">THREE WORDS, COUNTLESS STORIES.</div></article>
+    <article class="slide slide-letter" data-slide="6"><div class="slide-label">06 / DEAR 2027 ME</div><h3>미래의 나에게</h3><div class="letter-paper"><p id="outLetter"></p><div class="letter-sign">FROM YOUR 2026 SELF ♡</div></div><div class="slide-foot">OPEN THIS WHEN YOU NEED IT.</div></article>
+    <article class="slide slide-end" data-slide="7"><div><div class="slide-label">END OF 2026 · BEGINNING OF MORE</div><div class="end-title">THAT<br>WAS<br><span style="color:var(--cream)">MY</span><br>YEAR.</div></div><div class="end-bottom"><p id="endCopy">모든 순간이 완벽하진 않았지만,<br>그 모든 순간이 모여 지금의 내가 되었어요.</p><div class="end-stamp">SEE YOU IN 2027 — KEEP GOING</div></div></article>
+   </div>
+  </div>
+  <div class="result-footnote">MADE WITH YOUR OWN MOMENTS · 2026 IN FRAME</div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+(() => {
+ const $ = (s) => document.querySelector(s);
+ const views = {intro:$('#introView'),form:$('#formView'),result:$('#resultView')};
+ const photos = [];
+ const keywords = [];
+ let currentSlide = 0;
+ const totalSlides = 8;
+ const escapeHTML = (str) => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function showView(name){
+  Object.values(views).forEach(v=>v.classList.remove('active'));
+  views[name].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function toast(message){
+  const el=$('#toast');el.textContent=message;el.classList.add('show');
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300);
+ }
+ $('#startBtn').addEventListener('click',()=>showView('form'));
+ $('#backBtn').addEventListener('click',()=>showView('form'));
+ // 모든 결과 카드를 하나의 긴 PNG 이미지로 저장합니다. 외부 라이브러리 없이 Canvas로 생성합니다.
+ function loadImage(src){
+  return new Promise((resolve,reject)=>{
+   const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;
+  });
+ }
+ function roundedRect(ctx,x,y,w,h,r,fill){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();
+ }
+ function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines=8){
+  const paragraphs=String(text).split('\n');let yy=y;let count=0;
+  for(const para of paragraphs){
+   let line='';
+   for(const char of para){
+    const test=line+char;
+    if(ctx.measureText(test).width>maxWidth && line){
+     ctx.fillText(line,x,yy);yy+=lineHeight;line=char;count++;
+     if(count>=maxLines)return yy;
+    }else line=test;
+   }
+   if(line){ctx.fillText(line,x,yy);yy+=lineHeight;count++;}
+   if(count>=maxLines)return yy;
+  }
+  return yy;
+ }
+ async function exportYearImage(){
+  const btn=$('#downloadBtn');btn.disabled=true;btn.textContent='이미지 만드는 중…';
+  try{
+   await document.fonts.ready;
+   const W=1200,H=760,gap=24,canvas=document.createElement('canvas');
+   canvas.width=W;canvas.height=H*8+gap*7;
+   const ctx=canvas.getContext('2d');
+   const cream='#f8f5eb',navy='#526b5a',yellow='#e7e3f2',orange='#e8cbd0',ink='#536253';
+   const loaded=[];
+   for(const p of photos){try{loaded.push(await loadImage(p.url));}catch(e){}}
+   const drawImageCrop=(img,x,y,w,h)=>{
+    const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+    ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+   };
+   const top=(i)=>i*(H+gap);
+   const diaryFrame=(yy)=>{
+    ctx.save();ctx.strokeStyle='rgba(83,98,83,.38)';ctx.lineWidth=2;ctx.setLineDash([7,8]);ctx.strokeRect(28,yy+28,W-56,H-56);ctx.setLineDash([]);
+    roundedRect(ctx,W/2-58,yy+13,116,27,3,'rgba(248,245,235,.78)');ctx.restore();
+   };
+   // 1. Cover
+   let y=top(0);ctx.fillStyle='#dfe9dd';ctx.fillRect(0,y,W,H);diaryFrame(y);
+   ctx.fillStyle='#9d6f7c';ctx.font='500 22px "DM Mono",monospace';ctx.fillText('2026 / MY YEAR IN FRAME',75,y+82);
+   ctx.fillStyle=navy;ctx.font='800 112px Manrope,"Noto Sans KR",sans-serif';
+   ctx.fillText('A YEAR',75,y+245);ctx.fillText('WORTH',75,y+355);
+   ctx.fillStyle='#bd7b83';ctx.fillText('KEEPING.',75,y+465);
+   ctx.fillStyle='#69796b';ctx.font='500 23px "Noto Sans KR",sans-serif';
+   ctx.fillText('평범한 하루부터 오래 기억할 순간까지,',78,y+530);ctx.fillText('내가 모은 2026년의 장면들.',78,y+568);
+   if(loaded.length){
+    const x=710,yy=y+150,w=400,h=465;
+    if(loaded[0])drawImageCrop(loaded[0],x,yy,220,h);
+    if(loaded[1])drawImageCrop(loaded[1],x+230,yy,170,225);
+    if(loaded[2])drawImageCrop(loaded[2],x+230,yy+235,170,230);
+    if(loaded.length===1){ctx.fillStyle=orange;ctx.fillRect(x+230,yy+235,170,230);}
+   }else{ctx.fillStyle=orange;ctx.beginPath();ctx.arc(900,y+365,145,0,Math.PI*2);ctx.fill();}
+   ctx.fillStyle='#8590a7';ctx.font='16px "DM Mono",monospace';ctx.fillText('A PERSONAL MEMORY ARCHIVE · 001',75,y+700);
+   // 2–4. Reflection cards
+   const reflections=[
+    {label:'01 / THE MOMENT',title:'가장 선명하게\n남은 순간',body:getValue('moment'),bg:'#f5e3e1',fg:ink},
+    {label:'02 / I DID IT',title:'올해의 나,\n참 잘한 일',body:getValue('proud'),bg:'#e7e3f2',fg:ink},
+    {label:'03 / WHAT I LEARNED',title:'한 뼘 더\n자라난 마음',body:getValue('learned'),bg:'#f6e8d6',fg:ink}
+   ];
+   reflections.forEach((item,j)=>{
+    const yy=top(j+1);ctx.fillStyle=item.bg;ctx.fillRect(0,yy,W,H);diaryFrame(yy);
+    ctx.fillStyle='#5f5c4e';ctx.font='500 20px "DM Mono",monospace';ctx.fillText(item.label,75,yy+85);
+    ctx.fillStyle=item.fg;ctx.font='800 76px "Noto Sans KR",sans-serif';
+    item.title.split('\n').forEach((line,k)=>ctx.fillText(line,75,yy+220+k*90));
+    ctx.font='700 35px "Noto Sans KR",sans-serif';drawWrapped(ctx,'“'+item.body+'”',80,yy+450,1030,58,4);
+    ctx.fillStyle='#77715c';ctx.font='16px "DM Mono",monospace';ctx.fillText(['SOME MOMENTS STAY WITH US.','GIVE YOURSELF SOME CREDIT.','EVERYTHING ADDS UP.'][j],75,yy+700);
+    if(j===0&&loaded[0])drawImageCrop(loaded[0],830,yy+380,280,260);
+   });
+   // 5. Photo archive
+   y=top(4);ctx.fillStyle='#e5ebdf';ctx.fillRect(0,y,W,H);diaryFrame(y);
+   ctx.fillStyle=ink;ctx.font='500 20px "DM Mono",monospace';ctx.fillText('04 / LITTLE BY LITTLE',75,y+85);
+   ctx.font='800 76px "Noto Sans KR",sans-serif';ctx.fillText('모아 보니,',75,y+205);ctx.fillText('이런 한 해',75,y+295);
+   if(loaded.length){
+    const x=75,py=y+340,pw=1050,ph=325,g=12;
+    const count=Math.min(loaded.length,4);
+    if(count===1)drawImageCrop(loaded[0],x,py,pw,ph);
+    else{
+     drawImageCrop(loaded[0],x,py,pw*.53,ph);
+     for(let i=1;i<count;i++){
+      const col=i%2,row=Math.floor((i-1)/2);
+      const cellW=(pw*.47-g)/2,cellH=(ph-g)/2;
+      drawImageCrop(loaded[i],x+pw*.53+g+col*(cellW+g),py+row*(cellH+g),cellW,cellH);
+     }
+    }
+   }
+   // 6. Keywords
+   y=top(5);ctx.fillStyle='#e7e3f2';ctx.fillRect(0,y,W,H);diaryFrame(y);
+   ctx.fillStyle='#88769c';ctx.font='500 20px "DM Mono",monospace';ctx.fillText('05 / MY 2026 IN WORDS',75,y+85);
+   ctx.fillStyle=ink;ctx.font='800 76px "Noto Sans KR",sans-serif';ctx.fillText('올해의 나를',75,y+205);ctx.fillText('표현하는 세 단어',75,y+295);
+   let kx=75,ky=y+405;
+   keywords.forEach((word,i)=>{
+    ctx.font='800 48px "Noto Sans KR",sans-serif';const ww=ctx.measureText(word).width+58;
+    const bg=['#f8f5eb','#f2dadd','#dfe9dd'][i],fg=['#655b76','#765c68','#526b5a'][i];
+    roundedRect(ctx,kx,ky,ww,88,2,bg);ctx.strokeStyle=i===0?'#6b7488':bg;ctx.lineWidth=2;ctx.strokeRect(kx,ky,ww,88);
+    ctx.fillStyle=fg;ctx.fillText(word,kx+28,ky+59);kx+=ww+18;
+    if(kx>W-250){kx=75;ky+=110;}
+   });
+   ctx.fillStyle='#8590a7';ctx.font='16px "DM Mono",monospace';ctx.fillText('THREE WORDS, COUNTLESS STORIES.',75,y+700);
+   // 7. Letter
+   y=top(6);ctx.fillStyle='#f6e8d6';ctx.fillRect(0,y,W,H);diaryFrame(y);
+   ctx.fillStyle='#77715c';ctx.font='500 20px "DM Mono",monospace';ctx.fillText('06 / DEAR 2027 ME',75,y+85);
+   ctx.fillStyle=ink;ctx.font='800 76px "Noto Sans KR",sans-serif';ctx.fillText('미래의 나에게',75,y+205);
+   roundedRect(ctx,75,y+255,1050,385,3,'#fffdf8');
+   ctx.fillStyle=ink;ctx.font='500 32px "Noto Sans KR",sans-serif';drawWrapped(getValue('letter'),125,y+335,950,55,5);
+   ctx.fillStyle='#888477';ctx.font='16px "DM Mono",monospace';ctx.textAlign='right';ctx.fillText('FROM YOUR 2026 SELF ♡',1075,y+595);ctx.textAlign='left';
+   ctx.fillStyle='#77715c';ctx.font='16px "DM Mono",monospace';ctx.fillText('OPEN THIS WHEN YOU NEED IT.',75,y+700);
+   // 8. Ending
+   y=top(7);ctx.fillStyle='#e8cbd0';ctx.fillRect(0,y,W,H);diaryFrame(y);
+   ctx.fillStyle=ink;ctx.font='500 20px "DM Mono",monospace';ctx.fillText('END OF 2026 · BEGINNING OF MORE',75,y+85);
+   ctx.font='800 110px Manrope,sans-serif';ctx.fillText('THAT WAS',75,y+245);
+   ctx.fillText('MY YEAR.',75,y+365);
+   ctx.fillStyle=navy;ctx.font='600 27px "Noto Sans KR",sans-serif';
+   drawWrapped('모든 순간이 완벽하진 않았지만,\n그 모든 순간이 모여 지금의 내가 되었어요.',78,y+510,900,45,3);
+   ctx.fillStyle=navy;ctx.font='17px "DM Mono",monospace';ctx.fillText('SEE YOU IN 2027 — KEEP GOING',75,y+700);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)throw new Error('이미지 파일 생성에 실패했습니다.');
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='2026-IN-FRAME-my-year.png';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
+   toast('나의 2026년을 PNG 이미지로 저장했어요.');
+  }catch(error){
+   console.error('이미지 저장 오류:',error);toast('이미지 저장에 실패했어요. 브라우저를 확인한 뒤 다시 시도해 주세요.');
+  }finally{btn.disabled=false;btn.textContent='↓ 이미지로 저장';}
+ }
+ $('#downloadBtn').addEventListener('click',exportYearImage);
+
+ $('#restartBtn').addEventListener('click',()=>{
+  if(!confirm('작성한 내용을 모두 지우고 처음부터 다시 시작할까요?'))return;
+  $('#memoryForm').reset();photos.forEach(p=>URL.revokeObjectURL(p.url));photos.length=0;keywords.length=0;
+  renderPhotos();renderKeywords();$('#formError').classList.remove('show');showView('intro');
+ });
+ function renderKeywords(){
+  $('#keywordChips').innerHTML=keywords.map((k,i)=>`<span class="chip">${escapeHTML(k)}<button type="button" aria-label="${escapeHTML(k)} 삭제" data-remove-key="${i}">×</button></span>`).join('');
+ }
+ function addKeyword(){
+  const input=$('#keywordInput');const value=input.value.trim();
+  if(!value)return;
+  if(keywords.length>=3){toast('키워드는 최대 3개까지 추가할 수 있어요.');return;}
+  if(keywords.some(k=>k.toLowerCase()===value.toLowerCase())){toast('이미 추가한 키워드예요.');return;}
+  keywords.push(value);input.value='';renderKeywords();
+ }
+ $('#addKeyword').addEventListener('click',addKeyword);
+ $('#keywordInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addKeyword();}});
+ $('#keywordChips').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-remove-key]');if(!btn)return;
+  keywords.splice(Number(btn.dataset.removeKey),1);renderKeywords();
+ });
+ function renderPhotos(){
+  $('#photoPreview').innerHTML=photos.map((p,i)=>`<div class="thumb"><img src="${p.url}" alt="업로드 사진 ${i+1}"><button type="button" data-remove-photo="${i}" aria-label="사진 ${i+1} 삭제">×</button></div>`).join('');
+ }
+ $('#photoInput').addEventListener('change',e=>{
+  const selected=[...e.target.files];
+  for(const file of selected){
+   if(!file.type.startsWith('image/'))continue;
+   if(photos.length>=10){toast('사진은 최대 10장까지 업로드할 수 있어요.');break;}
+   if(photos.some(p=>p.file.name===file.name&&p.file.size===file.size)){continue;}
+   photos.push({file,url:URL.createObjectURL(file)});
+  }
+  renderPhotos();e.target.value='';
+ });
+ $('#photoPreview').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-remove-photo]');if(!btn)return;
+  const [removed]=photos.splice(Number(btn.dataset.removePhoto),1);if(removed)URL.revokeObjectURL(removed.url);renderPhotos();
+ });
+ function getValue(id){return $('#'+id).value.trim();}
+ function validate(){
+  const required=[['moment','올해 가장 기억에 남는 순간'],['proud','올해 가장 잘한 일'],['learned','올해 가장 많이 배운 것'],['letter','2027년의 나에게 보내는 메시지']];
+  const missing=required.filter(([id])=>!getValue(id)).map(([,label])=>label);
+  if(keywords.length!==3)missing.push('나의 2026년 키워드 3개');
+  if(photos.length===0)missing.push('2026년의 추억 사진 1장 이상');
+  const err=$('#formError');
+  if(missing.length){err.textContent='결과를 만들려면 다음 항목을 완료해 주세요: '+missing.join(', ');err.classList.add('show');err.scrollIntoView({behavior:'smooth',block:'center'});return false;}
+  err.classList.remove('show');return true;
+ }
+ function fillPhotoGrid(){
+  const chosen=photos.slice(0,3);
+  const collage=$('#coverCollage');collage.innerHTML='';
+  if(chosen.length){chosen.forEach(p=>{const img=document.createElement('img');img.src=p.url;img.alt='2026년의 추억';collage.appendChild(img);});}
+  else{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='✳';collage.appendChild(placeholder);}
+  const grid=$('#resultPhotoGrid');grid.innerHTML='';
+  if(chosen.length){chosen.forEach(p=>{const img=document.createElement('img');img.src=p.url;img.alt='내가 업로드한 2026년 사진';grid.appendChild(img);});}
+  else{const empty=document.createElement('div');empty.className='empty-photo';empty.textContent='✳';grid.appendChild(empty);}
+  const momentPhoto=$('#momentPhoto');
+  if(photos.length){momentPhoto.src=photos[0].url;momentPhoto.hidden=false;}else{momentPhoto.hidden=true;momentPhoto.removeAttribute('src');}
+ }
+ function makeResult(){
+  $('#outMoment').textContent='“'+getValue('moment')+'”';
+  $('#outProud').textContent='“'+getValue('proud')+'”';
+  $('#outLearned').textContent='“'+getValue('learned')+'”';
+  $('#outLetter').textContent=getValue('letter');
+  $('#outKeywords').innerHTML=keywords.map(k=>`<span>${escapeHTML(k)}</span>`).join('');
+  $('#endCopy').textContent='모든 순간이 완벽하진 않았지만, '+(getValue('learned').length>45?getValue('learned').slice(0,45)+'…':getValue('learned'))+'. 그 모든 순간이 모여 지금의 내가 되었어요.';
+  fillPhotoGrid();goToSlide(0);showView('result');
+ }
+ function handleCreate(){
+  // 입력창에 적고 '+ 추가'를 누르지 않은 키워드도 결과에 포함합니다.
+  const pendingKeyword=$('#keywordInput').value.trim();
+  if(pendingKeyword && keywords.length<3 && !keywords.some(k=>k.toLowerCase()===pendingKeyword.toLowerCase())){
+   keywords.push(pendingKeyword);$('#keywordInput').value='';renderKeywords();
+  }
+  if(!validate())return;
+  try{makeResult();}
+  catch(error){console.error('결과 생성 오류:',error);const err=$('#formError');err.textContent='결과를 만드는 중 문제가 발생했어요. 입력 내용을 확인한 뒤 다시 눌러주세요.';err.classList.add('show');}
+ }
+ $('#createBtn').addEventListener('click',handleCreate);
+ $('#memoryForm').addEventListener('submit',e=>{e.preventDefault();handleCreate();});
+ function goToSlide(index){
+  currentSlide=(index+totalSlides)%totalSlides;
+  document.querySelectorAll('.slide').forEach((slide,i)=>slide.classList.toggle('active',i===currentSlide));
+  [...$('#dots').children].forEach((dot,i)=>dot.classList.toggle('on',i===currentSlide));
+  $('#prevBtn').disabled=currentSlide===0;$('#nextBtn').disabled=currentSlide===totalSlides-1;
+  $('#prevBtn').style.opacity=currentSlide===0?'.35':'1';$('#nextBtn').style.opacity=currentSlide===totalSlides-1?'.35':'1';
+ }
+ for(let i=0;i<totalSlides;i++){
+  const dot=document.createElement('span');dot.className='dot'+(i===0?' on':'');$('#dots').appendChild(dot);
+ }
+ $('#prevBtn').addEventListener('click',()=>goToSlide(currentSlide-1));
+ $('#nextBtn').addEventListener('click',()=>goToSlide(currentSlide+1));
+ let touchStartX=0;
+ $('#slides').addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});
+ $('#slides').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].screenX-touchStartX;
+  if(Math.abs(dx)>45)goToSlide(currentSlide+(dx<0?1:-1));
+ },{passive:true});
+ document.addEventListener('keydown',e=>{
+  if(!views.result.classList.contains('active'))return;
+  if(e.key==='ArrowRight')goToSlide(currentSlide+1);
+  if(e.key==='ArrowLeft')goToSlide(currentSlide-1);
+ });
+})();
+</script>
+</body>
+</html>
